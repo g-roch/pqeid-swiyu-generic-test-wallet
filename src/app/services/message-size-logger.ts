@@ -1,6 +1,6 @@
 /**
  * PQEID: console-only instrumentation to compare wire sizes between the PQC crypto path
- * (ML-DSA-44 / X-Wing) and the classical path (ES256 / ECDH-ES) the wallet may end up
+ * (ML-DSA-65-ES256 / X-Wing) and the classical path (ES256 / ECDH-ES) the wallet may end up
  * talking to (see holder-key.ts::detectIssuerDpopAlg). Not user-facing UI - a research aid
  * for manually comparing runs against a PQC issuer/verifier vs a classical one.
  *

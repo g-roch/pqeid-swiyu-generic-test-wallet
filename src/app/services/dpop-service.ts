@@ -38,9 +38,9 @@ export class DpopService {
       payload["ath"] = await this.createAth(accessToken);
     }
 
-    // DPoP proof signature - `dpopKeys.alg` is ML-DSA-44 by default (see
-    // vc-key-store.service.ts::generateDpopKeyPair), matching DpopJwtValidator's
-    // SUPPORTED_ALGORITHMS in swiyu-generic-java-lib.
+    // DPoP proof signature - `dpopKeys.alg` comes from holder-key.ts::detectIssuerDpopAlg
+    // (the composite ML-DSA-65-ES256 with the PoC issuer) and must be in
+    // DpopConstants.SUPPORTED_ALGORITHMS in swiyu-generic-java-lib.
     return signJwtWithHolderKey(
       dpopKeys,
       payload,

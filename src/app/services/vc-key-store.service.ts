@@ -20,9 +20,9 @@ export class VcKeyStoreService {
   /**
    * DPoP proof key pair. `alg` must match what the target authorization server's DPoP
    * validator actually accepts - a PQC-migrated backend
-   * (swiyu-generic-java-lib's DpopJwtValidator.SUPPORTED_ALGORITHMS) only accepts
-   * "ML-DSA-44", a classical one only ES256/similar. There's no per-request negotiation
-   * for DPoP itself, so callers derive `alg` from other issuer metadata via
+   * (swiyu-generic-java-lib's DpopConstants.SUPPORTED_ALGORITHMS) accepts the composite
+   * ML-DSA-65-ES256 and "ML-DSA-44", a classical one only ES256/similar. There's no
+   * per-request negotiation for DPoP itself, so callers derive `alg` from other issuer metadata via
    * holder-key.ts::detectIssuerDpopAlg().
    */
   async generateDpopKeyPair(alg: string): Promise<DpopKeyPair> {

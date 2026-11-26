@@ -596,9 +596,9 @@ export class CredentialVerification implements OnInit {
     const holderKeyPair = this.findCredentialKeyPair(credentialString);
 
     // Key-binding JWT signature for the SD-JWT presentation, signed with whatever algorithm
-    // `holderKeyPair` actually is (ML-DSA-44 by default - see vc-key-store.service.ts /
-    // holder-key.service.ts - matching the verifier's SdJwtVpTokenVerifier
-    // SUPPORTED_JWT_ALGORITHMS, see pqeid ML-DSA/DID resolver blocker memory).
+    // `holderKeyPair` actually is (the issuer's preferred proof algorithm, the composite
+    // ML-DSA-65-ES256 with the PoC issuer - see vc-key-store.service.ts /
+    // holder-key.service.ts); it must be in the verifier's accepted-signature-algorithms.
     const kbJwt = await signJwtWithHolderKey(
       holderKeyPair,
       { sd_hash: sdHash, nonce },
