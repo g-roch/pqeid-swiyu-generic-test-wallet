@@ -626,10 +626,6 @@ export class CredentialVerification implements OnInit {
     return this.holderKeyService.getKeyPair();
   }
 
-  // TODO-PQEID: SHA-256 hash of the presented SD-JWT for the "sd_hash" key-binding claim -
-  // symmetric primitive (Grover-affected, not Shor-affected), lower migration priority than
-  // the asymmetric sign call above; SHA-256 is not considered broken by a quantum adversary
-  // at this output size.
   private async calculateSdHash(sdJwtPresentation: string): Promise<string> {
     const data = new TextEncoder().encode(sdJwtPresentation);
     const hashBuffer = await crypto.subtle.digest("SHA-256", data);

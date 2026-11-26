@@ -1,8 +1,7 @@
 /**
  * PQEID: X-Wing hybrid post-quantum KEM (X25519 + ML-KEM-768, draft-connolly-cfrg-xwing-kem)
  * JWE wrapper, built on @noble/post-quantum's ready-made `XWing` KEM export. Neither `jose`
- * nor WebCrypto has any notion of a KEM-based "alg" - see the TODO-PQEID comments in
- * crypto-service.ts / oidvp-service.ts for the call sites this is meant to replace.
+ * nor WebCrypto has any notion of a KEM-based "alg". Used by jwe.ts and crypto-service.ts.
  *
  * Verified byte-for-byte compatible with the BouncyCastle X-Wing implementation used by
  * repos/nimbus-jose-jwt's XWingKey/XWingEncrypter/XWingDecrypter: same combiner

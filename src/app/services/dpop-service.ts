@@ -109,10 +109,6 @@ export class DpopService {
     });
   }
 
-  // TODO-PQEID: SHA-256 hash of the access token for the DPoP "ath" claim - a symmetric
-  // primitive (Grover-affected, not Shor-affected), so lower migration priority than the
-  // asymmetric sign/encrypt calls in this codebase; SHA-256 itself is not considered broken
-  // by a quantum adversary at this output size.
   private async createAth(accessToken: string): Promise<string> {
     const hash = await crypto.subtle.digest(
       "SHA-256",

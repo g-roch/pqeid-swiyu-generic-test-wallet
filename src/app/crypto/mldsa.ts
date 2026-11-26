@@ -1,9 +1,8 @@
 /**
  * PQEID: ML-DSA (FIPS 204) signing/verification wrapper for the test wallet, built on
  * @noble/post-quantum since neither `jose` (the npm package used everywhere else in this
- * codebase) nor the browser's WebCrypto SubtleCrypto API has any ML-DSA support - see the
- * TODO-PQEID comments in crypto-service.ts / wallet-service.ts / verification.service.ts
- * etc. for the call sites this is meant to eventually replace.
+ * codebase) nor the browser's WebCrypto SubtleCrypto API has any ML-DSA support. Used through
+ * jwt.ts and holder-key.ts by the issuance and presentation flows.
  *
  * JWK shape follows the same convention established in repos/nimbus-jose-jwt's AKPJWK/
  * MLDSAKey (kty "AKP", "pub"/"priv" fields holding raw base64url key bytes) so that keys and

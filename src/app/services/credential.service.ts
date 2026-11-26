@@ -3,6 +3,7 @@ import * as jose from "jose";
 import { RegistryEntry, JwtPayload } from "@app/models/api-response";
 import { ToastService } from "./toast.service";
 
+// PQEID: unused upstream class (never imported), classical jose only; live path: crypto/jwt.ts.
 @Injectable({
   providedIn: 'root'
 })
@@ -59,11 +60,6 @@ export class CredentialService {
       .map(meth => (meth as Record<string, unknown>)['id'] === kid ? meth : null)
       .filter((meth: Record<string, unknown> | null): meth is Record<string, unknown> => meth != null)[0];
     const jwk = verificationMethod?.['publicKeyJwk'] as CryptoKey;
-    // TODO-PQEID: signature verification against a DID-registry-resolved key - same
-    // "jose has no ML-DSA support" gap as createHolderBinding above. Note: this
-    // CredentialService class appears unused (superseded by VerificationService, which has
-    // the same methods) - not imported anywhere else in src/, kept annotated for
-    // completeness since it's still real crypto-calling code.
     const { payload, protectedHeader } = await jose.jwtVerify(jwt, jwk, {})
 
     return { payload: payload as JwtPayload, protectedHeader: protectedHeader as JwtPayload };
