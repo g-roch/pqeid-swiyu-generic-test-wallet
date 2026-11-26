@@ -85,7 +85,8 @@ export async function generateHolderKeyPair(alg: string): Promise<HolderKeyPair>
  * it can only be inferred from other advertised algorithms, not read off directly. Checks
  * each credential configuration's proof_signing_alg_values_supported first (the same signal
  * already used for the holder-binding proof itself), then falls back to
- * credential_response_encryption's alg_values_supported ("XWING" implies a PQC issuer).
+ * credential_response_encryption's alg_values_supported ("XWING" implies a PQC issuer, so the
+ * composite ML-DSA-65-ES256, the only algorithm PQC backends accept after the contract phase).
  * Defaults to "ES256" (classical) when nothing indicates otherwise, so a wallet built
  * against this issuer talks classical DPoP unless the issuer positively advertises PQC.
  */
@@ -105,7 +106,7 @@ export function detectIssuerDpopAlg(issuerMetadata?: {
   }
 
   if (issuerMetadata?.credential_response_encryption?.alg_values_supported?.includes("XWING")) {
-    return "ML-DSA-44";
+    return COMPOSITE_ALG;
   }
 
   return "ES256";

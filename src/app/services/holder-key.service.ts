@@ -15,7 +15,8 @@ export class HolderKeyService {
   /**
    * Holder's long-lived fallback key pair, used by
    * credential-verification.ts::findCredentialKeyPair when no per-VC key was stored for the
-   * credential being presented. Defaults to the composite ML-DSA-65-ES256 (hybrid); the verifier's policy accepts it alongside ML-DSA-44 (expand phase).
+   * credential being presented. The composite ML-DSA-65-ES256 (hybrid), the only algorithm the
+   * verifier's policy accepts.
    */
   async initializeKeys(): Promise<void> {
     this.keyPair = await generateHolderKeyPair(COMPOSITE_ALG);

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { COMPOSITE_ALG } from '@app/crypto/composite';
 import { generateHolderKeyPair, HolderKeyPair } from '@app/crypto/holder-key';
 
 export interface VcKeyPair {
@@ -20,8 +21,8 @@ export class VcKeyStoreService {
   /**
    * DPoP proof key pair. `alg` must match what the target authorization server's DPoP
    * validator actually accepts - a PQC-migrated backend
-   * (swiyu-generic-java-lib's DpopConstants.SUPPORTED_ALGORITHMS) accepts the composite
-   * ML-DSA-65-ES256 and "ML-DSA-44", a classical one only ES256/similar. There's no
+   * (swiyu-generic-java-lib's DpopConstants.SUPPORTED_ALGORITHMS) accepts only the composite
+   * ML-DSA-65-ES256, a classical one only ES256/similar. There's no
    * per-request negotiation for DPoP itself, so callers derive `alg` from other issuer metadata via
    * holder-key.ts::detectIssuerDpopAlg().
    */
@@ -34,7 +35,7 @@ export class VcKeyStoreService {
     credentialType: string,
     issuerId: string,
     existingKeyPair?: HolderKeyPair,
-    alg = 'ML-DSA-44',
+    alg: string = COMPOSITE_ALG,
   ): Promise<VcKeyPair> {
     // The per-VC holder-binding key: reused from wallet-service.ts::buildRequestCredential
     // when available (the key that was actually committed to the credential's `cnf` claim

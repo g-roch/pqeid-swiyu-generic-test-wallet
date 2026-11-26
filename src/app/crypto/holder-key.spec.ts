@@ -43,7 +43,7 @@ describe('holder keys', () => {
   it('DPoP follows the issuer: composite if advertised, else ML-DSA, else the existing fallbacks', () => {
     expect(detectIssuerDpopAlg(issuer(['ML-DSA-44', COMPOSITE_ALG]))).toBe(COMPOSITE_ALG);
     expect(detectIssuerDpopAlg(issuer(['ML-DSA-44']))).toBe('ML-DSA-44');
-    expect(detectIssuerDpopAlg({ credential_response_encryption: { alg_values_supported: ['XWING'] } })).toBe('ML-DSA-44');
+    expect(detectIssuerDpopAlg({ credential_response_encryption: { alg_values_supported: ['XWING'] } })).toBe(COMPOSITE_ALG);
     expect(detectIssuerDpopAlg({})).toBe('ES256');
   });
 });

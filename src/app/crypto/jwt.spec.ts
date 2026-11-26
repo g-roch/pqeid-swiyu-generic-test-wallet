@@ -46,14 +46,13 @@ describe('JWT with composite ML-DSA-65-ES256', () => {
 });
 
  describe('verification policy', () => {
-    const EXPAND = ['ML-DSA-44', COMPOSITE_ALG] as const;
-
-    it('accepts a composite JWT under the expand policy', async () => {
+    // The wallet's default policy (environment.acceptedSignatureAlgorithms) is the contract policy.
+    it('accepts a composite JWT under the default policy', async () => {
       const kp = generateCompositeKeyPair();
       const jwk: AKPJwk = { kty: 'AKP', alg: COMPOSITE_ALG, pub: base64UrlEncode(kp.publicKey) };
       const holder: HolderKeyPair = { kind: 'mldsa', alg: COMPOSITE_ALG, secretKey: kp.secretKey, publicKey: kp.publicKey, jwk };
       const jwt = await signJwtWithHolderKey(holder, { sub: 's' }, {});
-      await expect(verifyJwtWithJwk(jwt, jwk, EXPAND)).resolves.toBeTruthy();
+      await expect(verifyJwtWithJwk(jwt, jwk)).resolves.toBeTruthy();
     });
 
     it('refuses a classical ES256 JWT (fail closed), before any crypto', async () => {
@@ -62,12 +61,18 @@ describe('JWT with composite ML-DSA-65-ES256', () => {
       const b64 = (o: object) => base64UrlEncode(new TextEncoder().encode(JSON.stringify(o)));
       const jwt = `${b64({ alg: 'ES256' })}.${b64({ sub: 's' })}.AAAA`;
       const ecJwk = { kty: 'EC', crv: 'P-256', x: 'AAAA', y: 'AAAA', alg: 'ES256' };
-      await expect(verifyJwtWithJwk(jwt, ecJwk, EXPAND)).rejects.toThrow(/not accepted/);
+      await expect(verifyJwtWithJwk(jwt, ecJwk)).rejects.toThrow(/not accepted/);
     });
 
-    it('contract policy (composite only) refuses ML-DSA-44', async () => {
+    it('default (contract) policy refuses an earlier ML-DSA-44 JWT', async () => {
       const kp = await generateHolderKeyPair('ML-DSA-44');
       const jwt = await signJwtWithHolderKey(kp, { sub: 's' }, {});
-      await expect(verifyJwtWithJwk(jwt, kp.jwk, [COMPOSITE_ALG])).rejects.toThrow(/not accepted/);
+      await expect(verifyJwtWithJwk(jwt, kp.jwk)).rejects.toThrow(/not accepted/);
+    });
+
+    it('still verifies ML-DSA-44 when a policy lists it explicitly (mechanism kept)', async () => {
+      const kp = await generateHolderKeyPair('ML-DSA-44');
+      const jwt = await signJwtWithHolderKey(kp, { sub: 's' }, {});
+      await expect(verifyJwtWithJwk(jwt, kp.jwk, ['ML-DSA-44'])).resolves.toBeTruthy();
     });
   });

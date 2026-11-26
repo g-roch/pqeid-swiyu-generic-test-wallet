@@ -45,7 +45,7 @@ import {
   DpopKeyPair,
   VcKeyStoreService,
 } from "@app/services/vc-key-store.service";
-import { detectIssuerDpopAlg } from "@app/crypto/holder-key";
+import { detectIssuerDpopAlg, preferredAlg } from "@app/crypto/holder-key";
 import { VcStoreService } from "@app/services/vc-store.service";
 import {
   IssuanceTrustStatementsResult,
@@ -774,11 +774,12 @@ export class CredentialIssuance {
             proofKeyPair.keyPair,
           );
         } else {
-          const proofAlg = (
+          // PQEID: the preferred advertised algorithm (composite first), not simply the first one
+          const proofAlg = preferredAlg((
             this.credentialConfig()?.["proof_types_supported"] as
               | Record<string, { proof_signing_alg_values_supported?: string[] }>
               | undefined
-          )?.["jwt"]?.proof_signing_alg_values_supported?.[0];
+          )?.["jwt"]?.proof_signing_alg_values_supported);
 
           await this.vcKeyStore.generateKeyPairForVc(
             vcId,
